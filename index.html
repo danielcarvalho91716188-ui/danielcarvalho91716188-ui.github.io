@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daniel | Desenvolvedor Web</title>
+  <style>
+    :root {
+      --color-bg: #0f172a;
+      --color-bg-light: #1e293b;
+      --color-accent: #38bdf8;
+      --color-text: #e2e8f0;
+      --color-text-muted: #94a3b8;
+      --max-width: 900px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem;
+    }
+
+    header .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-accent);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--color-text);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--color-accent);
+    }
+
+    .hero {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 span {
+      color: var(--color-accent);
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--color-text-muted);
+      max-width: 600px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: var(--color-accent);
+      color: #0f172a;
+      padding: 0.75rem 1.75rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    .btn:hover {
+      opacity: 0.85;
+    }
+
+    section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1.5rem;
+      border-left: 4px solid var(--color-accent);
+      padding-left: 0.75rem;
+    }
+
+    /* Sobre mim */
+    .about p {
+      color: var(--color-text-muted);
+      max-width: 700px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.5rem;
+    }
+
+    .skills span {
+      background-color: var(--color-bg-light);
+      color: var(--color-accent);
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Projetos */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background-color: var(--color-bg-light);
+      border-radius: 12px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: transform 0.2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+    }
+
+    .project-card p {
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .project-tags span {
+      font-size: 0.75rem;
+      background-color: rgba(56, 189, 248, 0.15);
+      color: var(--color-accent);
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .project-card a {
+      color: var(--color-accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .project-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Contato */
+    .contact {
+      text-align: center;
+    }
+
+    .contact p {
+      color: var(--color-text-muted);
+      margin-bottom: 1.5rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .contact-links a {
+      color: var(--color-text);
+      text-decoration: none;
+      border: 1px solid var(--color-bg-light);
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .contact-links a:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--color-text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Daniel.dev</div>
+    <nav>
+      <ul>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Olá, eu sou <span>Daniel</span></h1>
+    <p>Desenvolvedor web focado em criar sites e sistemas simples para pequenos negócios — sites institucionais, automações e ferramentas de gestão sob medida.</p>
+    <a href="#contato" class="btn">Fale comigo</a>
+  </section>
+
+  <section class="about" id="sobre">
+    <h2>Sobre mim</h2>
+    <p>
+      Tenho 19 anos e estou construindo minha carreira em desenvolvimento web.
+      Estudo programação de forma intensiva, focando em criar soluções práticas
+      e funcionais para pequenos negócios — desde sites institucionais até
+      sistemas de gestão e controle financeiro simples.
+    </p>
+    <p style="margin-top: 1rem;">
+      Meu objetivo é ajudar negócios locais a terem presença digital profissional
+      e ferramentas que facilitem o dia a dia, com preços acessíveis e atendimento próximo.
+    </p>
+    <div class="skills">
+      <span>HTML</span>
+      <span>CSS</span>
+      <span>JavaScript</span>
+      <span>Git &amp; GitHub</span>
+      <span>Lógica de programação</span>
+      <span>Sistemas de gestão</span>
+    </div>
+  </section>
+
+  <section id="projetos">
+    <h2>Projetos</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <h3>Sistema para barbearia</h3>
+        <p>
+          Site institucional completo com seção de serviços, fotos e contato,
+          além de um sistema de controle financeiro para gerenciar entradas
+          e saídas do negócio.
+        </p>
+        <div class="project-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+        </div>
+        <a href="#" target="_blank">Ver projeto →</a>
+      </div>
+
+      <div class="project-card">
+        <h3>Próximo projeto</h3>
+        <p>
+          Em breve. Estou sempre trabalhando em novas soluções para pequenos
+          negócios — sites, automações e sistemas de gestão.
+        </p>
+        <div class="project-tags">
+          <span>Em desenvolvimento</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="contact" id="contato">
+    <h2 style="border-left: none; padding-left: 0; justify-content: center;">Contato</h2>
+    <p>Quer um site ou sistema para o seu negócio? Vamos conversar.</p>
+    <div class="contact-links">
+      <a href="https://wa.me/55SEUNUMERO" target="_blank">WhatsApp</a>
+      <a href="mailto:seuemail@exemplo.com">E-mail</a>
+      <a href="https://github.com/seu-usuario" target="_blank">GitHub</a>
+      <a href="https://linkedin.com/in/seu-perfil" target="_blank">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Daniel. Todos os direitos reservados.
+  </footer>
+
+</body>
+</html>
